@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hasnae Nid-haddou — Portfolio</title>
+
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- MAIN CSS -->
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #120b39;
+    color: white;
+    overflow-x: hidden;
+    position: relative;
+}
+
+        /* ANIMATED BACKGROUND */
+       body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%);
+            z-index: -1;
+            animation: backgroundFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes backgroundFloat {
+            0%, 100% { 
+                transform: scale(1) translate(0, 0);
+                opacity: 1; 
+            }
+            33% { 
+                transform: scale(1.1) translate(2%, -2%);
+                opacity: 0.9; 
+            }
+            66% { 
+                transform: scale(0.95) translate(-2%, 2%);
+                opacity: 0.85; 
+            }
+        }
+
+        .header {
+            width: 100%;
+            padding: 20px 50px;
+            position: fixed;
+            background: transparent;
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+         .header.scrolled {
+            background: #170E48;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #7B8AFF;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        /* NAV HOVER LINE PROFESSIONAL */
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #00d4ff;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 150px 80px 80px 80px;
+            gap: 80px;
+        }
+
+        .hero-left {
+            flex: 1;
+            max-width: 650px;
+            z-index: 1;
+        }
+
+        /* MAIN TITLES UPDATED */
+        .hero-left h1 {
+            font-size: 70px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            letter-spacing: -2px;
+            animation: fadeInUp 1s ease;
+            color: #00d4ff;
+        }
+
+        .greeting {
+            color: #ffffff;
+        }
+
+        .name {
+            background: linear-gradient(90deg, #d4ff00 0%, rgb(211, 255, 117) 50%, #e9ff7a 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s linear infinite;
+            display: inline-block;
+        }
+
+
+        @keyframes gradientShift {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-left > p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        /* BUTTON UPDATED FOR PROFESSIONAL LOOK */
+              .cta-button {
+            padding: 18px 40px;
+            background: linear-gradient(90deg, #ffffff);
+            color: #1a0f2e;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(212, 255, 0, 0.173);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(219, 54, 54, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(212, 255, 0, 0.5);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+
+          .social-icons a:hover {
+            background: rgba(212, 255, 0, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(212, 255, 0, 0.3);
+            border-color: #d4ff00;
+        }
+
+        .hero-right {
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .profile-image {
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 6px solid rgba(247, 247, 247, 0.4);
+            box-shadow: 0 0 80px rgba(219, 197, 249, 0.5), 0 0 120px rgba(0, 102, 204, 0.3);
+            animation: fadeInUp 1s ease 0.6s backwards;
+            background: linear-gradient(135deg, rgba(208, 206, 241, 0.2), rgba(0, 102, 204, 0.2));
+        }
+
+        .profile-image img {
+            width: 94%;
+            height: 100%;
+            object-fit: cover;
+        }
+ .profile-initials {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 120px;
+            font-weight: bold;
+            color: #1a0f2e;
+            background: linear-gradient(135deg, #d4ff00, #a3ff00);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 25px;
+            animation: fadeInUp 1s ease 0.6s backwards;
+        }
+
+      .scroll-indicator::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: #d4ff00;
+            border-radius: 50%;
+            animation: scrollDown 2s ease infinite;
+        }
+
+        @keyframes scrollDown {
+            0% {
+                top: 8px;
+                opacity: 1;
+            }
+            100% {
+                top: 32px;
+                opacity: 0;
+            }
+        }
+
+        section {
+            padding: 80px 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* UPDATED SECTION TITLES */
+        .section-title {
+            font-size: 42px;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #ffffff;
+        }
+
+              .title-gradient {
+            background: linear-gradient(90deg, #D4FF8A );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+
+        /* ABOUT */
+        .about-content {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-image img {
+            width: 340px;
+            border-radius: 15px;
+            border: 3px solid rgba(244, 162, 97, 0.3);
+            box-shadow: 0 10px 40px rgba(244, 162, 97, 0.2);
+        }
+
+        .about-text {
+            max-width: 750px;
+            font-size: 19px;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.8;
+        }
+
+        /* JOURNEY */
+        .timeline {
+            border-left: 3px solid #8B93C7 ;
+            padding-left: 40px;
+            margin-left: 20%;
+            max-width: 700px;
+        }
+
+        .timeline-item {
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -46px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #8B93C7 ;
+            box-shadow: 0 0 20px rgba(106, 182, 233, 0.5);
+        }
+
+        .timeline-content {
+            background: #271e63;
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid #9BA3D0;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            border-color: #7B8AFF;
+            box-shadow: 0 10px 30px rgba(233, 196, 106, 0.3);
+            transform: translateX(10px);
+        }
+
+        /* UPDATED TIMELINE TITLES */
+        .timeline-content h3 {
+            color: #ffffff;
+            margin-bottom: 8px;
+            font-size: 22px;
+        }
+
+        .timeline-content p {
+            color: #d4ff8acd;
+        }
+
+        .duration {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        /* EXPERIENCE */
+        .experience-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .experience-card {
+             background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid #9BA3D0;
+            box-shadow: 0 15px 50px rgba(133, 68, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .experience-card:hover {
+          transform: translateY(-8px);
+            border-color: rgba(185, 221, 4, 0.417);
+            box-shadow: 0 15px 50px rgba(183, 219, 1, 0.3);
+        }
+
+        /* UPDATED EXPERIENCE TITLES */
+        .experience-card h3 {
+            color: #ffffff;
+            font-size: 26px;
+            margin-bottom: 12px;
+        }
+
+        /* UPDATED SUBTITLES */
+        .experience-card h4 {
+            color: #d4ff8acd;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .experience-card p {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+        /* Background overlay */
+/* ===================== MODAL ===================== */
+
+.modal {
+    display:none;
+    position:fixed;
+    inset:0;
+    justify-content:center;
+    align-items:center;
+    backdrop-filter: blur(8px);
+    background: #20213F ;
+    z-index: 999999 !important; /* force priorité */
+}
+.modal-box {
+    z-index: 1000000 !important;
+}
+
+
+/* Popup centre + glass effet */
+.modal-box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid #9BA3D0;
+    backdrop-filter: blur(18px);
+    border-radius: 18px;
+    padding: 35px;
+    width: 55%;
+    max-height: 70vh;
+    overflow-y: auto;
+    animation: scaleUp .35s ease;
+    color: #fff;
+}
+
+/* Close button */
+.modal-box .close {
+    float:right;
+    font-size:32px;
+    cursor:pointer;
+    color:white;
+    transition:.3s;
+}
+.modal-box .close:hover { color:#00d4ff; transform:scale(1.2); }
+
+/* Titles inside modal */
+.modal-box h2 {
+    font-size: 30px;
+    margin-bottom:15px;
+    color:#e5e7e8;
+}
+.modal-box h3 {
+    margin-top:20px;
+    color:#d4ff8acd;
+}
+
+/* LIST bullet */
+.modal-box ul li {
+    margin-bottom:10px;
+    line-height:1.6;
+}
+
+/* Gallery images */
+.gallery img {
+    width:30%;
+    margin:6px;
+    border-radius:10px;
+    border:2px solid rgba(0, 213, 255, .3);
+    transition:.3s ease;
+}
+.gallery img:hover {
+    transform:scale(1.08);
+    box-shadow:0 0 20px rgba(0,200,255,.6);
+}
+
+/* BUTTON modern style */
+.modal-buttons{
+    margin-top:25px;
+}
+.btn-modern{
+    background: linear-gradient(90deg,#00aaff,#00d4ff);
+    padding:10px 25px;
+    border-radius:50px;
+    color:white;
+    font-weight:600;
+    text-decoration:none;
+    margin-right:15px;
+    transition:.3s ease;
+}
+.btn-modern:hover { 
+    transform:translateY(-4px) scale(1.07); 
+    box-shadow:0 10px 30px rgba(0,212,255,.5);
+}
+.view-more-btn {
+    background: none;      /* Pas de fond */
+    border: none;          /* Pas de bordure */
+    color: #d4ff8acd;        /* Couleur du texte bleu clair */
+    padding: 0;            /* Supprime le padding si tu veux que ça ressemble à du texte normal */
+    font-size: 14px;       /* Taille du texte */
+    cursor: pointer;       /* Curseur pointer */
+    text-decoration: underline; /* Optionnel : underline pour ressembler à un lien */
+    font-weight: bold;     /* Optionnel : texte en gras */
+}
+
+
+
+/* Animations */
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes scaleUp{from{transform:scale(.8);}to{transform:scale(1);}}
+
+        /* PROJECTS */
+        .projects-grid {
+          display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            padding: 35px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+              border: 2px solid #9BA3D0;
+        }
+
+        .project-card:hover {
+           transform: translateY(-10px);
+                     border-color: rgba(185, 221, 4, 0.417);
+            box-shadow: 0 15px 50px rgba(183, 219, 1, 0.3);
+        }
+
+        /* UPDATED PROJECT TITLES */
+        .project-title {
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .project-card p {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* SKILLS */
+.skills-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr; /* left = title, right = skills */
+    gap: 15px 30px;
+    max-width: 950px;
+    margin: auto;
+    font-size: 18px;
+    color: #ffffff;
+}
+
+.skill-category {
+    font-weight: 600;
+    color: #d4ff8acd;
+    display: flex;
+    align-items: center;
+}
+
+.skill-list {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    padding: 15px 20px;
+    border-radius: 15px;
+    border: 2px solid rgba(138,129,255,0.3);
+    transition: all 0.3s ease;
+}
+
+.skill-list:hover {
+    border-color: rgba(138,129,255,0.6);
+    transform: translateX(10px);
+    box-shadow: 0 10px 30px rgba(138,129,255,0.3);
+}
+
+
+
+        /* CERTIFICATIONS */
+        .certifications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .certifications-grid img {
+            width: 100%;
+            border-radius: 15px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .certifications-grid img:hover {
+            transform: translateY(-10px);
+            border-color: rgba(244, 162, 97, 0.5);
+            box-shadow: 0 15px 45px rgba(244, 162, 97, 0.4);
+        }
+
+        /* CONTACT */
+        .contact-box {
+            text-align: center;
+            font-size: 22px;
+            line-height: 50px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        @media (max-width: 1024px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 50px;
+                padding: 120px 40px 60px;
+            }
+
+            .hero-left {
+                max-width: 100%;
+            }
+
+            .hero-left h1 {
+                font-size: 60px;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .profile-initials {
+                font-size: 90px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 20px;
+                font-size: 15px;
+            }
+
+            .hero-left h1 {
+                font-size: 48px;
+            }
+
+            .hero-left  p {
+                font-size: 10px;
+            }
+
+            .profile-image {
+                width: 100px;
+                height: 100px;
+            }
+
+            .profile-initials {
+                font-size: 80px;
+            }
+
+            .timeline {
+                margin-left: 5%;
+            }
+        }
+</style>
+
+
+</head>
+
+<body>
+    <!-- NAV -->
+    <header class="header" id="navbar">
+        <nav class="navbar">
+            <div class="logo">HASNAE</div>
+
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#journey">Journey</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-left">
+            <h1>
+                <span class="greeting">Hi, I'm </span><span class="name">Hasnae Nid-haddou</span>
+            </h1>
+
+      <p>
+Driven by curiosity, creativity, and the desire to solve meaningful problems, I love exploring how smart ideas can improve everyday life and bring clarity to complex challenges.</br>
+
+Welcome to my creative space — a place where ideas turn into projects, challenges become opportunities to grow, and perspectives shift to see the world differently.
+      <p>
+            <div class="hero-actions">
+                <button class="cta-button" onclick="window.open('cv_Hasnae_Nid_haddou.pdf')">
+                    Download CV
+                </button>
+
+                <div class="social-icons">
+                    <a href="https://github.com/hasnae-bit"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/hasnae-nid-haddou-8a7860221/"><i class="fab fa-linkedin"></i></a>
+         
+                </div>
+            </div>
+        </div>
+<div class="hero-right">
+    <div class="profile-image">
+        <img src="vv.png" alt="Hasnae Nid-haddou">
+    </div>
+</div>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <h2 class="section-title">About <span class="title-gradient">Me</span></h2>
+
+        <div class="about-content">
+            <div class="about-image">
+                <!-- <img src="https://via.placeholder.com/350x350.png?text=HASNAE" alt=""> -->
+            </div>
+
+            <div class="about-text">
+                I’m a Master’s student in Data Science & Engineering who loves turning complex problems into clear, meaningful solutions. What drives me is the mix of curiosity, creativity, and logic behind every AI project.</br></br>
+
+I enjoy exploring how machines can understand images, text, and human behavior — and I’m especially motivated by projects that have a real impact. Whether it’s analyzing emotions, detecting objects, or uncovering hidden patterns, I love giving data a purpose and building something that actually helps people.</br></br>
+
+Beyond the technical side, I value learning fast, staying curious, and pushing myself to grow through challenging projects. I see AI as a way to innovate, improve everyday life, and open new possibilities — and I’m excited to contribute to that future as a data scientist.
+            </div>
+        </div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section id="journey">
+        <h2 class="section-title"><span class="title-gradient">Education</span></h2>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Master’s Degree – Data Science and Engineering</h3>
+                    <p>Faculty of Sciences of Rabat – Mohammed V University </p>
+                    <p class="duration">2024–2026</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Bachelor’s Degree in Mathematical and Computer Sciences</h3>
+                    <p>Faculty of Sciences of Rabat – Mohammed V University </p>
+                    <p class="duration">2023–2024</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Professional Bachelor’s Degree in Mobile Application Engineering (IAM)</h3>
+                    <p>Superior School of Technology of Sale – Mohammed V University</p>
+                    <p class="duration">2022–2023</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>University Diploma of Technology (DUT) in Computer Network Administration</h3>
+                    <p>Superior School of Technology of Sale – Mohammed V University</p>
+                    <p class="duration">2020–2022</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+        <h2 class="section-title"><span class="title-gradient">Experience</span></h2>
+
+        <div class="experience-container">
+            <div class="experience-card">
+                <h3>Final-Year Internship</h3>
+                <h4>National Laboratory for Digital Resource Acquisition, Annex of the Ministry of National Education — Rabat</h4>
+                <p class="duration">April 2023 – June 2023</p>
+                <p>
+                    • UX/UI design and mobile interface prototyping (Figma) <br>
+                    • Mobile application development with Flutter <br>
+                    • SQLite database integration <br>
+                    • Collaboration with engineering teams for app testing and deployment
+                </p>
+            </div>
+
+            <div class="experience-card">
+                <h3>Final-Year Internship</h3>
+                <h4>Haut-Commissariat au Plan (HCP) — Rabat</h4>
+                <p class="duration">April 2022 – June 2022</p>
+                <p>
+                    • Deployed and configured Kaspersky EDR Optimum. <br>
+                    • Assisted in firewall setup and network equipment management.<br>
+                    • Kaspersky EDR, firewalls, network devices. <br>
+                    • Improved security monitoring and network protection.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <h2 class="section-title"><span class="title-gradient">Projects</span></h2>
+
+        <div class="projects-grid">
+
+
+
+<div class="project-card">
+    <h3 class="project-title">Pedestrian Detection — YOLOv8</h3>
+    <p class="project-short">
+        Fine-tuned YOLOv8 models for pedestrian detection on images and video streams. 
+        Compared different model sizes (YOLOv8n/s/m), filtered relevant classes, and improved performance using data augmentation techniques.
+    </p></br></br>
+
+    <button class="view-more-btn" onclick="openModal('yolov8-modal')">View More ...</button>
+</div>
+
+<div id="yolov8-modal" class="modal">
+    <div class="modal-box">
+
+        <span class="close" onclick="closeModal('yolov8-modal')">×</span>
+
+        <h2>Pedestrian Detection — YOLOv8</h2>
+
+        <h3>🎯 Objectives & Concepts</h3>
+        <ul>
+            <li>Fine-tuning YOLOv8 models (n/s/m) for pedestrian detection</li>
+            <li>Filtering predictions to detect humans only</li>
+            <li>Batch processing of images and video streams</li>
+            <li>Data augmentation to improve detection robustness</li>
+            <li>Analyzing inference speed and model performance on different hardware setups</li>
+        </ul>
+
+        <h3>📂 Data Preparation</h3>
+        <ul>
+            <li>Downloaded pre-annotated pedestrian dataset from Roboflow</li>
+            <li>Organized dataset into train, validation, and test sets with images and labels</li>
+            <li>Created configuration file (<code>data.yaml</code>) for YOLO training</li>
+        </ul>
+
+        <h3>🖼️ Inference & Detection</h3>
+        <ul>
+            <li>Performed human detection on sample images and video</li>
+            <li>Filtered predictions for the “person” class with a confidence threshold</li>
+            <li>Cropped and saved detected pedestrians from original images</li>
+            <li>Compared results across YOLOv8n, YOLOv8s, and YOLOv8m models</li>
+        </ul>
+
+        <h3>⚙️ Fine-tuning</h3>
+        <ul>
+            <li>Configured training parameters: epochs, batch size, learning rate, image size</li>
+            <li>Trained models using pre-trained weights and monitored training progress</li>
+            <li>Evaluated performance: mAP, precision, recall, F1-score, and IoU</li>
+            <li>Analyzed failure cases to improve detection accuracy</li>
+        </ul>
+
+      
+
+    </div>
+</div>
+
+<div class="project-card">
+    <h3 class="project-title">Skin Cancer Classification — ResNet-50</h3>
+    <p class="project-short">
+        Developed and fine-tuned a ResNet-50 model to classify skin lesions as benign or malignant. 
+        Managed class imbalance, applied medical evaluation metrics, and implemented interpretability using Grad-CAM.
+    </p></br>
+
+    <button class="view-more-btn" onclick="openModal('resnet50-modal')">View More ...</button>
+</div>
+
+<div id="resnet50-modal" class="modal">
+    <div class="modal-box">
+
+        <span class="close" onclick="closeModal('resnet50-modal')">×</span>
+
+        <h2>Skin Cancer Classification — ResNet-50</h2>
+
+        <h3>🎯 Objectives & Concepts</h3>
+        <ul>
+            <li>Created custom medical image datasets and visualized data</li>
+            <li>Applied data augmentation techniques for robust model training</li>
+            <li>Implemented a custom CNN architecture and transfer learning using ResNet-50</li>
+            <li>Addressed class imbalance with weighted loss functions</li>
+            <li>Designed full training loops with medical-specific evaluation metrics: accuracy, precision, recall, ROC, AUC</li>
+            <li>Applied Grad-CAM to highlight image regions influencing model decisions for clinical interpretability</li>
+        </ul>
+
+        <h3>📊 Performance Evaluation</h3>
+        <ul>
+            <li>Accuracy, sensitivity, specificity</li>
+            <li>Positive predictive value (PPV) and negative predictive value (NPV)</li>
+            <li>F1 score</li>
+            <li>ROC curves and confusion matrices for comprehensive diagnostic analysis</li>
+        </ul>
+
+        <h3>💡 Key Takeaways</h3>
+        <ul>
+            <li>Gained hands-on experience with medical image datasets and CNN fine-tuning</li>
+            <li>Learned strategies to handle class imbalance in real-world medical datasets</li>
+            <li>Enhanced model interpretability crucial for clinical trust using Grad-CAM</li>
+        </ul>
+
+    </div>
+</div>
+
+
+          <div class="project-card">
+    <h3 class="project-title">Sentiment Analysis — BERT (NLP)</h3>
+    <p class="project-short">
+        Fine-tuned a pre-trained BERT model to classify positive and negative reviews. 
+        Complete pipeline including text cleaning, tokenization, class imbalance handling, GPU training, and hyperparameter tuning.
+    </p></br></br>
+
+    <button class="view-more-btn" onclick="openModal('bert-modal')">View More ...</button>
+</div>
+
+<div id="bert-modal" class="modal">
+    <div class="modal-box">
+
+        <span class="close" onclick="closeModal('bert-modal')">×</span>
+
+        <h2>Sentiment Analysis — BERT (NLP)</h2>
+
+        <h3>🎯 Objectives & Concepts</h3>
+        <ul>
+            <li>Fine-tuning pre-trained BERT models (e.g., bert-base-uncased, distilbert-base-uncased) for binary sentiment classification</li>
+            <li>Understanding transfer learning advantages for NLP tasks</li>
+            <li>Managing class imbalance and handling varying text lengths</li>
+            <li>Implementing GPU-based training and hyperparameter tuning</li>
+            <li>Interpreting model outputs and evaluating performance</li>
+        </ul>
+
+        <h3>📂 Data Loading & Exploration</h3>
+        <ul>
+            <li>Dataset: IMDB movie reviews (50k balanced samples)</li>
+            <li>Explored sample counts, class distribution, and average text length</li>
+            <li>Optional: alternative datasets like SST-2, Amazon reviews, or tweets for extended experience</li>
+        </ul>
+
+        <h3>📝 Preprocessing & Tokenization</h3>
+        <ul>
+            <li>Used BERT tokenizer for input encoding</li>
+            <li>Applied truncation and padding for uniform input length</li>
+            <li>Discussed max_length fixed vs dynamic padding strategies</li>
+        </ul>
+
+        <h3>⚙️ DataLoader Preparation</h3>
+        <ul>
+            <li>Split dataset into train and validation sets</li>
+            <li>Used DataCollatorWithPadding for dynamic batching</li>
+            <li>Optimized batch size for training efficiency</li>
+        </ul>
+
+        <h3>🧠 Model & Fine-tuning</h3>
+        <ul>
+            <li>Loaded <code>BertForSequenceClassification</code> for binary classification</li>
+            <li>Performed full fine-tuning of BERT layers</li>
+            <li>Tuned learning rate, epochs, and batch size for optimal performance</li>
+        </ul>
+
+        <h3>🏋️ Training & Evaluation</h3>
+        <ul>
+            <li>Trained the model on GPU and monitored metrics per epoch</li>
+            <li>Evaluated performance using accuracy, precision, recall, and F1-score</li>
+            <li>Identified overfitting and analyzed misclassified examples</li>
+        </ul>
+
+       
+
+    </div>
+</div>
+
+    </section>
+
+    <!-- SKILLS -->
+<!-- SKILLS VERTICAL LAYOUT -->
+<!-- SKILLS VERTICAL LAYOUT — ADVANCED DATA SCIENCE -->
+<section id="skills">
+    <h2 class="section-title">Technical <span class="title-gradient">Skills</span></h2>
+
+    <div class="skills-grid">
+        <div class="skill-category"><b>Language:</b></div>
+        <div class="skill-list">Python, SQL, Java, C, JavaScript (React)</div>
+
+         <div class="skill-category"><b>Tools:</b></div>
+        <div class="skill-list">Git/GitHub, Jupyter Notebook, Google Colab, Streamlit, Power BI, Docker</div>
+
+        <div class="skill-category"><b>Machine Learning & Deep Learning:</b></div>
+        <div class="skill-list">Supervised & Unsupervised Learning, MLP, CNN, RNN, LSTM, Transformers, GANs, Reinforcement Learning, Transfer Learning, Hyperparameter Tuning, Cross-Validation, Class Imbalance Handling, Advanced Metrics</div>
+
+        <div class="skill-category"><b>NLP & Computer Vision:</b></div>
+        <div class="skill-list">BERT (tokenization, fine-tuning), YOLOv8 (detection, augmentation), spaCy, Image Classification, Object Detection, Semantic Segmentation</div>
+
+        <div class="skill-category"><b>Data Science & Statistics:</b></div>
+        <div class="skill-list">Data Preprocessing, Feature Engineering, PCA, Clustering, Dimensionality Reduction, ETL Pipelines</div>
+
+        <div class="skill-category"><b>Data Visualization & BI:</b></div>
+        <div class="skill-list">Matplotlib, Seaborn, Plotly, Power BI</div>
+
+        <div class="skill-category"><b>Databases :</b></div>
+        <div class="skill-list">MySQL, Oracle</div>
+
+        <div class="skill-category"><b>Cloud & DevOps:</b></div>
+        <div class="skill-list"> Azure, Google Cloud, Docker, Virtualization (VMware), Cybersecurity</div>
+
+      
+    </div>
+</section>
+
+
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications">
+        <h2 class="section-title"> <span class="title-gradient">Certifications</span></h2>
+
+        <div class="certifications-grid">
+            <img src="image.png">
+                        <img src="ss.jpg">
+            <img src="oo.jpg">
+
+
+
+           
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <h2 class="section-title">Contact <span class="title-gradient">Me</span></h2>
+
+        <div class="contact-box">
+            📍 Salé, Morocco <br>
+            📧 hassnaenidhaddou@gmail.com <br>
+            📞 +212 642 157 623 <br>
+        </div>
+    </section>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
+
+<script>
+function openModal(id) {
+    document.getElementById(id).style.display = "flex";
+        document.body.style.overflow = "hidden"; /* bloque scroll */
+
+}
+function closeModal(id) {
+    document.getElementById(id).style.display = "none";
+        document.body.style.overflow = "auto"; /* rétablit scroll */
+
+}
+</script>
